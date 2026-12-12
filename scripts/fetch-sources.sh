@@ -50,8 +50,11 @@ fetch() {
 }
 
 echo "kose_seer_ce → vendor/kose"
+# app/package.json marks kose's compiled server as CommonJS for the bundler, and
+# with package-lock.json lets the server be installed for 联机模式 (docs/MULTIPLAYER.md).
 fetch "$VENDOR/kose" "$KOSE_REPO" "$KOSE_COMMIT" \
-  /deploy/baseline/app/dist/ /deploy/baseline/app/config/ /deploy/baseline/client/ /LICENSE
+  /deploy/baseline/app/dist/ /deploy/baseline/app/config/ /deploy/baseline/client/ \
+  /deploy/baseline/app/package.json /deploy/baseline/app/package-lock.json /LICENSE
 
 if [ "${1:-}" = "--reseer" ]; then
   echo "Reseer ($RESEER_PATHS) → vendor/reseer"

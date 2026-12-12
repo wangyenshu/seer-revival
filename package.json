@@ -2,9 +2,8 @@
   "name": "seer-revival",
   "version": "0.1.0",
   "private": true,
-  "license": "GPL-3.0-only",
+  "license": "AGPL-3.0-only",
   "description": "早期赛尔号 as a static site: the kose_seer_ce client in Ruffle, its server running in the page (单机模式) or behind a WebSocket (联机模式)",
-  "type": "module",
   "engines": {
     "node": ">=20"
   },

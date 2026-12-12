@@ -12,7 +12,7 @@ commits, into `vendor/`. It uses sparse, blobless git fetches, so only those
 folders are downloaded.
 
 ```sh
-sh scripts/fetch-sources.sh            # kose_seer_ce only (about 260 MB)
+sh scripts/fetch-sources.sh            # kose_seer_ce only (about 280 MB)
 sh scripts/fetch-sources.sh --reseer   # also Reseer's gameres/root (35,464 files, several GB)
 ```
 
@@ -31,6 +31,12 @@ kose's `.gitattributes` marks `*.png` for Git LFS, but its client images were
 committed as ordinary files. The script turns the LFS filter off during
 checkout so git-lfs does not print a warning for each of them.
 
+From kose_seer_ce it takes `deploy/baseline/app/dist`, `app/config`,
+`app/package.json`, `app/package-lock.json` and `deploy/baseline/client`.
+`app/package.json` matters to the build: it marks kose's compiled server as
+CommonJS (see Troubleshooting).
+
+Running the script again on an existing checkout only adds what is missing.
 If `vendor/kose` is a symbolic link to a checkout of your own, the script
 leaves it alone.
 
@@ -133,3 +139,12 @@ The script serves `dist/` under `/seer-revival/` and:
    in-page socket;
 3. reloads and checks the save is still there;
 4. opens the page in 单机模式 and saves a screenshot to `work/smoke.png`.
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+| --- | --- |
+| The page shows 启动失败：exports is not defined | `server.js` was built with kose's files treated as ES modules. This happens when `vendor/kose/deploy/baseline/app/package.json` is missing (checkouts made before it was added to the fetch script) and a `package.json` above it sets `"type": "module"`. Run `sh scripts/fetch-sources.sh` again, then rebuild. The build now stops with an error in this case instead of producing a broken `server.js`. |
+| The build stops with "CommonJS files were bundled as ES modules" | The same cause, caught at build time. |
+| The page warns that the service worker is not enabled | The page was opened from an address other than `127.0.0.1`, `localhost` or `https`. A site served from a domain root with Reseer included works without it; a sub-path or remote game files need it. |
+| `python3 -m http.server` serves the page but the service worker does not register (Windows) | Windows may map `.js` to `text/plain`, which browsers refuse for service workers. Use `node scripts/serve.mjs --dir dist`. |

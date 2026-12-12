@@ -55,15 +55,15 @@ web/          the page: index.html, style.css, boot.js, config.js, sw.js
 src/browser/  the in-page server: entry point, socket shim, IndexedDB store, Node module shims
 scripts/      fetch-sources.sh, build.mjs, serve.mjs, ws-bridge.mjs, smoke.mjs
 docs/         documentation
-.github/      the GitHub Pages workflow
+.github/      the workflow that builds the site and pushes it to the gh-pages branch
 ```
 
 `vendor/` (fetched sources) and `dist/` (the built site) are not committed.
 
 ## Licence and credits
 
-The code in this repository is GPL-3.0, as is kose_seer_ce, whose compiled
-server it bundles. The game, its client files and its artwork belong to
+The code in this repository is AGPL-3.0 (see LICENSE), as is kose_seer_ce,
+whose compiled server it bundles. The game, its client files and its artwork belong to
 淘米 (Taomee). This repository contains none of them; the build fetches them.
 
 The page's display font is 站酷庆科黄油体 (ZCOOL QingKe HuangYou, SIL Open Font

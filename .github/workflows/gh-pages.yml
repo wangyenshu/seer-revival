@@ -1,0 +1,132 @@
+# Builds the self-contained site and puts it on the branch gh-pages, for
+# "Deploy from a branch" (Settings > Pages > Build and deployment > Source:
+# Deploy from a branch, branch gh-pages, folder / (root)). Run by hand only:
+# Actions > "Build and publish to gh-pages" > Run workflow. See docs/DEPLOY.md.
+#
+# The site is built with all of Reseer's gameres/root on it and nothing fetched
+# from GitHub at run time:
+#   sh scripts/fetch-sources.sh --reseer
+#   node scripts/build.mjs --no-remote
+#
+# The branch gets exactly the files of dist/. It is force-pushed, so it holds
+# one build and never grows with old ones. dist/ is several GB. GitHub takes at
+# most 2 GiB in one push, so the files go up in commits of at most 400 MB,
+# pushed one by one to the branch gh-pages-upload (each push tried up to four
+# times), and the last commit to gh-pages, which therefore never holds half a
+# site. gh-pages-upload is deleted afterwards. The game files are compressed
+# already, so git does not compress them again or look for deltas.
+#
+# Adapted from aola-revival's .github/workflows/gh-pages-branch.yml.
+name: Build and publish to gh-pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      reseer_repo:
+        description: Repository Reseer's game files are fetched from
+        type: string
+        default: https://github.com/wangyenshu/Reseer.git
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages-branch
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      # Reseer's files are on the disk three times over: the checkout, its git
+      # objects and the git objects of dist/ (dist/ itself hard-links them).
+      # Remove runner tools the build does not use to make room.
+      - name: Make room on the disk
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - uses: actions/checkout@v4
+
+      - name: Make sure the branch gh-pages exists
+        env:
+          REMOTE: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          if git ls-remote --exit-code --heads "$REMOTE" gh-pages > /dev/null; then
+            echo "gh-pages exists: its files will be replaced"
+          else
+            echo "gh-pages does not exist: creating it"
+            empty="$(mktemp -d)"
+            git -C "$empty" init -q -b gh-pages
+            git -C "$empty" -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
+              commit -q --allow-empty -m "Create gh-pages"
+            git -C "$empty" push -q "$REMOTE" gh-pages
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Fetch kose_seer_ce and Reseer
+        env:
+          RESEER_REPO: ${{ inputs.reseer_repo }}
+        run: sh scripts/fetch-sources.sh --reseer
+
+      - name: Build the site
+        run: node scripts/build.mjs --no-remote
+
+      - name: Push dist/ to gh-pages
+        working-directory: dist
+        env:
+          REMOTE: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          # The build writes .nojekyll: GitHub Pages serves the files as they are.
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config http.postBuffer 524288000
+          git config core.compression 0
+          git config pack.window 0
+          python3 - <<'EOF'
+          import os, subprocess, time
+
+          LIMIT = int(os.environ.get("PART_LIMIT", 400_000_000))  # well under GitHub's 2 GiB a push
+          files = []
+          for d, dirs, names in os.walk("."):
+              if d == ".":
+                  dirs[:] = [x for x in dirs if x != ".git"]
+              files += [os.path.join(d, n)[2:] for n in names]
+          parts, size = [[]], 0
+          for f in sorted(files):
+              n = os.path.getsize(f)
+              if parts[-1] and size + n > LIMIT:
+                  parts.append([])
+                  size = 0
+              parts[-1].append(f)
+              size += n
+          remote, sha = os.environ["REMOTE"], os.environ["GITHUB_SHA"]
+          git = lambda *a, **k: subprocess.run(["git", *a], check=True, **k)
+
+          def push(*a):
+              # GitHub refuses a large push now and then (Internal Server Error): try again after a wait.
+              for attempt in range(4):
+                  if subprocess.run(["git", "push", "-q", *a]).returncode == 0:
+                      return
+                  print(f"push refused (attempt {attempt + 1} of 4)", flush=True)
+                  if attempt < 3:
+                      time.sleep(30 * 2 ** attempt)
+              raise SystemExit("git push failed four times")
+
+          for i, part in enumerate(parts, 1):
+              git("add", "--pathspec-from-file=-", "--pathspec-file-nul", input="\0".join(part).encode(),
+                  env={**os.environ, "GIT_LITERAL_PATHSPECS": "1"})
+              git("commit", "-q", "-m", f"Site built from {sha}" + (f" ({i}/{len(parts)})" if len(parts) > 1 else ""))
+              last = i == len(parts)
+              push("--force", remote, "HEAD:refs/heads/" + ("gh-pages" if last else "gh-pages-upload"))
+              print(f"part {i}/{len(parts)}: {len(part)} files pushed" + (" to gh-pages" if last else ""), flush=True)
+          if len(parts) > 1:
+              push(remote, "--delete", "gh-pages-upload")
+          EOF
+          echo "gh-pages now holds $(git ls-files | wc -l) files from ${GITHUB_SHA}"

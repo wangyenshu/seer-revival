@@ -74,7 +74,7 @@ function missingAtRuntime(koseDist) {
 }
 const shim = f => path.join(root, 'src/browser/shim', f);
 const empty = shim('empty.cjs');
-await build({
+const bundle = await build({
   entryPoints: [path.join(root, 'src/browser/entry.cjs')],
   outfile: path.join(out, 'server.js'),
   bundle: true,
@@ -107,6 +107,16 @@ await build({
     url: empty, zlib: empty, util: empty, tls: empty, dgram: empty, worker_threads: empty,
   },
 });
+// A CommonJS file bundled as an ES module fails in the browser with "exports is not
+// defined". esbuild does that when a package.json above the file says "type": "module".
+const esm = bundle.warnings.filter(w => w.id === 'commonjs-variable-in-esm');
+if (esm.length) {
+  console.error(`error: ${esm.length} CommonJS files were bundled as ES modules, first: ${esm[0].location?.file}\n` +
+    'kose\'s deploy/baseline/app/package.json is probably missing: run sh scripts/fetch-sources.sh again,\n' +
+    'and check that no package.json between the kose checkout and this folder sets "type": "module".');
+  fs.rmSync(path.join(out, 'server.js'), { force: true });
+  process.exit(1);
+}
 fs.copyFileSync(path.join(root, 'node_modules/sql.js/dist/sql-wasm.wasm'), path.join(out, 'sql-wasm.wasm'));
 
 // 2. kose's config folder, as one file.
