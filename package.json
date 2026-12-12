@@ -1,0 +1,31 @@
+{
+  "name": "seer-revival",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "早期赛尔号 as a static site: the kose_seer_ce client in Ruffle, its server running in the page (单机模式) or behind a WebSocket (联机模式)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "fetch": "sh scripts/fetch-sources.sh",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/zcool-qingke-huangyou": "^5.3.1",
+    "@ruffle-rs/ruffle": "0.7.1",
+    "buffer": "6.0.3",
+    "esbuild": "0.25.12",
+    "events": "3.3.0",
+    "path-browserify": "1.0.1",
+    "sql.js": "1.13.0",
+    "string_decoder": "1.3.0",
+    "xml2js": "0.6.2"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}
