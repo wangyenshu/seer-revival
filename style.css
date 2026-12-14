@@ -1,0 +1,286 @@
+/* The page around the game. Period look: glossy blue panels with navy
+   outlines and yellow signal colour, as in the game's own interface. */
+:root {
+  --space-0: #061630;
+  --space-1: #0d2d5a;
+  --ink: #0a2f63;
+  --panel: #1f74c4;
+  --panel-hi: #67c3ff;
+  --signal: #ffcc29;
+  --signal-ink: #4a2f00;
+  --hull: #d3dde7;
+  --hull-dk: #7d90a5;
+  --text: #eaf4ff;
+  --muted: #a8c1dc;
+  --display: 'ZCOOL QingKe HuangYou', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  --body: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  color: var(--text);
+  font: 14px/1.6 var(--body);
+  background:
+    radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%) 0 0 / 220px 180px,
+    radial-gradient(1.5px 1.5px at 70% 60%, #fff6 50%, transparent 51%) 0 0 / 260px 240px,
+    radial-gradient(1px 1px at 40% 85%, #fff5 50%, transparent 51%) 0 0 / 300px 200px,
+    radial-gradient(ellipse 80% 60% at 50% 0%, var(--space-1), transparent 70%),
+    var(--space-0);
+}
+a { color: var(--panel-hi); }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 18px;
+  flex-wrap: wrap;
+}
+.mark {
+  font: 30px/1 var(--display);
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: .02em;
+  -webkit-text-stroke: 6px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 var(--ink), 0 0 18px #2a8de088;
+}
+.tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tool, .tools select {
+  font: inherit;
+  color: var(--text);
+  background: #ffffff0f;
+  border: 1px solid #ffffff2e;
+  border-radius: 999px;
+  padding: 5px 14px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tool:hover, .tools select:hover { background: #ffffff1f; }
+.tool.select { padding-right: 6px; cursor: default; }
+.tools select { border: 0; padding: 2px 8px; min-height: 0; background: #ffffff14; border-radius: 999px; }
+.tools select option { color: #000; }
+button.tool:disabled { opacity: .5; cursor: default; }
+
+.menu { position: relative; }
+.menu summary { list-style: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: ''; border: 5px solid transparent; border-top-color: currentColor; margin-top: 5px; }
+.menu-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  display: grid;
+  min-width: 10em;
+  padding: 6px;
+  background: var(--ink);
+  border: 2px solid var(--panel-hi);
+  border-radius: 10px;
+}
+.menu-list button {
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.menu-list button:hover { background: #ffffff1a; }
+
+/* The game window: a riveted hull frame with one hazard stripe. */
+main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 16px;
+}
+.frame {
+  position: relative;
+  padding: 18px 12px 12px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 10px 10px, var(--hull-dk) 3px, transparent 4px) 0 0 / 100% 100% no-repeat,
+    linear-gradient(180deg, #eef3f8, var(--hull) 40%, #a9b8c7);
+  box-shadow: 0 0 0 3px var(--ink), 0 10px 30px #0008;
+}
+.frame::before {
+  content: '';
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 5px;
+  height: 8px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(-45deg, var(--signal) 0 10px, #1d1d1d 10px 20px);
+}
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, var(--hull-dk) 0 3px, #fff8 3.5px, transparent 4.5px) 9px 9px / 9px 9px no-repeat,
+    radial-gradient(circle, var(--hull-dk) 0 3px, #fff8 3.5px, transparent 4.5px) right 9px top 9px / 9px 9px no-repeat,
+    radial-gradient(circle, var(--hull-dk) 0 3px, #fff8 3.5px, transparent 4.5px) left 9px bottom 9px / 9px 9px no-repeat,
+    radial-gradient(circle, var(--hull-dk) 0 3px, #fff8 3.5px, transparent 4.5px) right 9px bottom 9px / 9px 9px no-repeat;
+}
+.screen {
+  position: relative;
+  width: 960px;
+  height: 560px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #050c18;
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+.game, .game ruffle-player { display: block; width: 100%; height: 100%; }
+
+/* The launch console shown in the game window before the game starts. */
+.console {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 4% 5%;
+  background: radial-gradient(ellipse at 75% 70%, #17407a, #071a36 65%);
+}
+.sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stars circle { animation: twinkle 4s ease-in-out infinite alternate; }
+.stars circle:nth-child(3n) { animation-delay: -1.3s; }
+.stars circle:nth-child(4n) { animation-delay: -2.6s; }
+@keyframes twinkle { from { opacity: 1; } to { opacity: .35; } }
+
+.console-panel {
+  position: relative;
+  width: min(100%, 470px);
+  padding: 22px 24px 20px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #3a9df0 0, var(--panel) 46%, #1a63ad);
+  border: 4px solid var(--ink);
+  box-shadow: inset 0 2px 0 #ffffff66, inset 0 -4px 0 #0003, 0 8px 0 #03122a, 0 12px 30px #0009;
+}
+.console-title {
+  margin: 0 0 14px;
+  font: 34px/1.1 var(--display);
+  font-weight: normal;
+  color: #fff;
+  -webkit-text-stroke: 5px var(--ink);
+  paint-order: stroke fill;
+}
+.modes { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mode {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #0a2f6355;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.mode:hover { background: #0a2f6377; }
+.mode:has(input:checked) { background: #0a2f63aa; border-color: var(--panel-hi); }
+.mode:has(input:focus-visible) { outline: 3px solid var(--signal); outline-offset: 2px; }
+.mode input { grid-row: span 2; margin: 5px 0 0; width: 18px; height: 18px; accent-color: var(--signal); }
+.mode-name { font-size: 17px; font-weight: 700; color: #fff; }
+.mode-text { font-size: 13px; line-height: 1.55; color: #d9ecff; }
+
+.online { margin-top: 12px; }
+.online label { display: block; font-weight: 700; margin-bottom: 4px; }
+.online input {
+  width: 100%;
+  font: 14px var(--body);
+  color: var(--ink);
+  background: #f2f8ff;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.hint { margin: 4px 0 0; font-size: 12px; color: #d9ecff; }
+
+.actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+.launch {
+  font: 24px/1 var(--display);
+  color: var(--signal-ink);
+  background: linear-gradient(180deg, #fff1a6, var(--signal) 50%, #f0a800);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 12px 30px 10px;
+  box-shadow: inset 0 2px 0 #fff9, 0 5px 0 var(--ink);
+  cursor: pointer;
+  transition: transform .08s, box-shadow .08s;
+}
+.launch:hover { filter: brightness(1.05); }
+.launch:active { transform: translateY(3px); box-shadow: inset 0 2px 0 #fff9, 0 2px 0 var(--ink); }
+.launch:disabled { filter: grayscale(.6); cursor: progress; }
+.quiet { font: inherit; font-size: 13px; color: #d9ecff; background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 4px; }
+
+/* Leaving the console when the game starts: the one animated moment. */
+.console.leaving { animation: leave .45s ease-in forwards; }
+@keyframes leave { to { opacity: 0; transform: scale(1.04); } }
+
+/* Footer */
+.foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 6px 18px 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.status { margin: 0; color: var(--text); min-height: 1.6em; }
+.notice { margin: 0; color: var(--muted); }
+
+/* Guide shown in the page when a new tab is blocked. */
+.modal { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; padding: 18px; background: #020a17cc; }
+.modal.open { display: flex; }
+.modal-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 14px; background: var(--ink); border: 2px solid var(--panel-hi); border-bottom: 0; border-radius: 12px 12px 0 0;
+}
+.modal-bar span { display: flex; gap: 12px; align-items: center; }
+.modal-bar button { font: inherit; color: var(--text); background: #ffffff1a; border: 1px solid #ffffff40; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.modal iframe { flex: 1; width: 100%; border: 2px solid var(--panel-hi); border-radius: 0 0 12px 12px; background: #07131d; }
+
+/* Small screens: before the game starts the console sets the window's height. */
+@media (max-width: 720px) {
+  .bar { justify-content: center; padding: 8px 10px; }
+  .mark { font-size: 26px; }
+  main { padding: 4px 8px; }
+  .planets { display: none; }
+  .frame { padding: 16px 8px 8px; border-radius: 14px; }
+  .frame::before { left: 26px; right: 26px; }
+  body:not(.started) .screen { width: 100% !important; height: auto !important; }
+  body:not(.started) .console { position: relative; padding: 18px 12px; }
+  .console-panel { width: 100%; padding: 18px 16px 16px; }
+  .console-title { font-size: 28px; }
+  .foot { justify-content: center; text-align: center; }
+}
+body:not(.started) main { overflow-y: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stars circle, .console.leaving { animation: none; }
+  .launch { transition: none; }
+}
