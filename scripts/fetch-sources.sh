@@ -12,10 +12,10 @@
 set -eu
 
 KOSE_REPO=${KOSE_REPO:-https://github.com/wangyenshu/kose_seer_ce.git}
-KOSE_COMMIT=${KOSE_COMMIT:-4ccf74757a11cd88e3e20d2fed98db073d42e3b4}
+KOSE_COMMIT=${KOSE_COMMIT:-de8f781677139d04d42751acb1233480f69888db}
 # kose's asset-cache.cjs verifies its downloads against this Reseer commit.
 RESEER_REPO=${RESEER_REPO:-https://github.com/wangyenshu/Reseer.git}
-RESEER_COMMIT=${RESEER_COMMIT:-fe0ebe0a94e21f819648d70eaed7505882d031e7}
+RESEER_COMMIT=${RESEER_COMMIT:-674f0f116cbe1c6273316d5ca7507eb20131bba7}
 RESEER_PATHS=${RESEER_PATHS:-gameres/root}
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
