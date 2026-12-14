@@ -19,7 +19,7 @@ sh scripts/fetch-sources.sh --reseer   # also Reseer's gameres/root (35,464 file
 | Variable | Default |
 | --- | --- |
 | `KOSE_REPO` | `https://github.com/wangyenshu/kose_seer_ce.git` |
-| `KOSE_COMMIT` | `b8bec538d8649fc81eedc82314de2a221c87e919` |
+| `KOSE_COMMIT` | `4ccf74757a11cd88e3e20d2fed98db073d42e3b4` |
 | `RESEER_REPO` | `https://github.com/wangyenshu/Reseer.git` |
 | `RESEER_COMMIT` | `29bf4ac9db970cec3e98cd1a64f233600c1ad162` |
 | `RESEER_PATHS` | `gameres/root` |

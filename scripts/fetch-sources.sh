@@ -12,7 +12,7 @@
 set -eu
 
 KOSE_REPO=${KOSE_REPO:-https://github.com/wangyenshu/kose_seer_ce.git}
-KOSE_COMMIT=${KOSE_COMMIT:-b8bec538d8649fc81eedc82314de2a221c87e919}
+KOSE_COMMIT=${KOSE_COMMIT:-4ccf74757a11cd88e3e20d2fed98db073d42e3b4}
 # kose's asset-cache.cjs verifies its downloads against this Reseer commit.
 RESEER_REPO=${RESEER_REPO:-https://github.com/wangyenshu/Reseer.git}
 RESEER_COMMIT=${RESEER_COMMIT:-29bf4ac9db970cec3e98cd1a64f233600c1ad162}
