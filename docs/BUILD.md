@@ -19,15 +19,15 @@ sh scripts/fetch-sources.sh --reseer   # also Reseer's gameres/root (35,464 file
 | Variable | Default |
 | --- | --- |
 | `KOSE_REPO` | `https://github.com/wangyenshu/kose_seer_ce.git` |
-| `KOSE_COMMIT` | `de8f781677139d04d42751acb1233480f69888db` |
+| `KOSE_COMMIT` | `46aa79af94dd0cb8ce68ce9b2249613888bf0adf` |
 | `RESEER_REPO` | `https://github.com/wangyenshu/Reseer.git` |
-| `RESEER_COMMIT` | `674f0f116cbe1c6273316d5ca7507eb20131bba7` |
+| `RESEER_COMMIT` | `d569d037e7b3d13bbba5ee6fe94ca661e77fa0ce` |
 | `RESEER_PATHS` | `gameres/root` |
 
 The Reseer commit is `29bf4ac` (the one kose's `client/asset-cache.cjs`
 verifies its downloads against, also in `hex3f/Reseer`) plus client files
 recovered from Taomee's CDN: 62 in `fe0ebe0` and 52 throw-item icons in
-`674f0f1`, listed in Reseer's `CDN_RECOVERED.md`. Only `wangyenshu/Reseer`
+`d569d03`, listed in Reseer's `CDN_RECOVERED.md`. Only `wangyenshu/Reseer`
 has these commits.
 
 kose's `.gitattributes` marks `*.png` for Git LFS, but its client images were
