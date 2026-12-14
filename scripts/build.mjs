@@ -26,8 +26,8 @@ const opt = (name, def) => {
   const i = args.indexOf('--' + name);
   return i >= 0 ? args[i + 1] : def;
 };
-const RESEER_REPO = process.env.RESEER_RAW || 'https://raw.githubusercontent.com/hex3f/Reseer';
-const RESEER_COMMIT = process.env.RESEER_COMMIT || '29bf4ac9db970cec3e98cd1a64f233600c1ad162';
+const RESEER_REPO = process.env.RESEER_RAW || 'https://raw.githubusercontent.com/wangyenshu/Reseer';
+const RESEER_COMMIT = process.env.RESEER_COMMIT || 'fe0ebe0a94e21f819648d70eaed7505882d031e7';
 const kose = path.resolve(root, opt('kose', process.env.KOSE_DIR || 'vendor/kose'));
 const app = path.join(kose, 'deploy/baseline/app');
 const client = path.resolve(root, opt('client', path.join(kose, 'deploy/baseline/client/overlay')));

@@ -42,7 +42,7 @@ Input:
 
 | Input | Default | Effect |
 | --- | --- | --- |
-| `reseer_repo` | `https://github.com/wangyenshu/Reseer.git` | Repository Reseer is fetched from. `https://github.com/hex3f/Reseer.git` has the same commit. |
+| `reseer_repo` | `https://github.com/wangyenshu/Reseer.git` | Repository Reseer is fetched from. It must contain `RESEER_COMMIT`; `hex3f/Reseer` does not. |
 
 The workflow needs write access to the repository's contents, which it asks
 for itself (`permissions: contents: write`). If the repository restricts the
@@ -71,7 +71,7 @@ unless the organisation uses Enterprise Cloud with private Pages.
 
 A build without `--reseer` and `--no-remote` carries only kose's client
 files. Game files that are not on the site are fetched from
-`raw.githubusercontent.com/hex3f/Reseer/<commit>/gameres/root/` and cached
+`raw.githubusercontent.com/wangyenshu/Reseer/<commit>/gameres/root/` and cached
 in the browser. The commit is fixed, so the files cannot change, but such a
 site stops loading new areas if that repository becomes private or is
 deleted. The workflow does not build this way; it is for other hosts or a

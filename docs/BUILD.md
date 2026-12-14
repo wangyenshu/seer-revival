@@ -21,11 +21,13 @@ sh scripts/fetch-sources.sh --reseer   # also Reseer's gameres/root (35,464 file
 | `KOSE_REPO` | `https://github.com/wangyenshu/kose_seer_ce.git` |
 | `KOSE_COMMIT` | `4ccf74757a11cd88e3e20d2fed98db073d42e3b4` |
 | `RESEER_REPO` | `https://github.com/wangyenshu/Reseer.git` |
-| `RESEER_COMMIT` | `29bf4ac9db970cec3e98cd1a64f233600c1ad162` |
+| `RESEER_COMMIT` | `fe0ebe0a94e21f819648d70eaed7505882d031e7` |
 | `RESEER_PATHS` | `gameres/root` |
 
-The Reseer commit is the one kose's `client/asset-cache.cjs` verifies its
-downloads against. `wangyenshu/Reseer` and `hex3f/Reseer` both have it.
+The Reseer commit is `29bf4ac` (the one kose's `client/asset-cache.cjs`
+verifies its downloads against, also in `hex3f/Reseer`) plus 62 client files
+recovered from Taomee's CDN, listed in Reseer's `CDN_RECOVERED.md`. Only
+`wangyenshu/Reseer` has that commit.
 
 kose's `.gitattributes` marks `*.png` for Git LFS, but its client images were
 committed as ordinary files. The script turns the LFS filter off during
@@ -51,7 +53,7 @@ node scripts/build.mjs [options]
 | `--kose DIR` | kose_seer_ce checkout to use. Default `vendor/kose`. |
 | `--client DIR` | Client folder to use instead of kose's `deploy/baseline/client/overlay`. |
 | `--reseer DIR` | Reseer `gameres/root` to copy onto the site. Default `vendor/reseer/gameres/root`, used if it exists. |
-| `--remote URL` | Where the service worker fetches game files the site does not have. Default `https://raw.githubusercontent.com/hex3f/Reseer/<commit>/gameres/root/`. |
+| `--remote URL` | Where the service worker fetches game files the site does not have. Default `https://raw.githubusercontent.com/wangyenshu/Reseer/<commit>/gameres/root/`. |
 | `--no-remote` | Fetch nothing at run time. Missing files return 404. |
 | `--exclude a,b` | Leave out top-level folders of game files. |
 | `--out DIR` | Output folder. Default `dist`. |
@@ -108,7 +110,7 @@ worker fetches the rest from Reseer on GitHub as the game asks for them. To
 build a site that needs nothing from GitHub at run time:
 
 ```sh
-RESEER_REPO=https://github.com/hex3f/Reseer.git sh scripts/fetch-sources.sh --reseer
+sh scripts/fetch-sources.sh --reseer
 node scripts/build.mjs --no-remote
 ```
 
